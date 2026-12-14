@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<title>Panda Sky Glide</title>
+<style>
+html,body,#root{margin:0;height:100%;overflow:hidden;background:#2a2347;touch-action:none;user-select:none;-webkit-user-select:none;font-family:Georgia,'Times New Roman',serif}
+canvas{display:block}
+.hud{position:fixed;top:14px;left:14px;display:flex;gap:10px;pointer-events:none}
+.pill{background:rgba(30,20,45,.45);backdrop-filter:blur(6px);color:#fff4e0;padding:7px 14px;border-radius:20px;font-size:18px;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,220,170,.25)}
+.lan{width:12px;height:16px;border-radius:50%;background:radial-gradient(#ffcf80,#ff4a2a);box-shadow:0 0 10px #ff7a3a}
+.help{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);color:#fff4e0cc;font-size:13px;background:rgba(30,20,45,.35);padding:6px 14px;border-radius:14px;pointer-events:none;white-space:nowrap}
+.menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff6e8;background:linear-gradient(180deg,rgba(25,18,50,.15),rgba(25,18,50,.55));padding:20px}
+.menu h1{font-size:clamp(38px,8vw,86px);margin:0 0 10px;font-weight:400;letter-spacing:1px;text-shadow:0 4px 30px rgba(255,120,80,.6)}
+.menu h1 em{color:#ffc46b;font-style:italic}
+.menu p{max-width:560px;font-size:clamp(14px,2.2vw,18px);line-height:1.5;opacity:.92;margin:0 0 26px}
+.menu button{font-family:inherit;font-size:24px;padding:12px 54px;border-radius:40px;border:0;background:linear-gradient(180deg,#ffcf7a,#f08a3c);color:#3a1c10;cursor:pointer;box-shadow:0 8px 30px rgba(255,140,60,.5)}
+.menu small{margin-top:18px;opacity:.75}
+.joyzone{position:fixed;left:0;bottom:0;width:45%;height:55%}
+.joy{position:absolute;left:40px;bottom:40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3)}
+.knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,230,190,.7)}
+.lookzone{position:fixed;right:0;top:0;width:55%;height:100%}
+.jbtn,.sbtn{position:fixed;border-radius:50%;border:2px solid rgba(255,255,255,.45);color:#fff;font-family:inherit}
+.jbtn{right:34px;bottom:44px;width:92px;height:92px;font-size:38px;background:rgba(255,170,90,.45)}
+.sbtn{right:140px;bottom:30px;width:64px;height:64px;font-size:14px;background:rgba(255,255,255,.15)}
+.sbtn.on{background:rgba(255,200,120,.6)}
+</style>  <script type="module" crossorigin src="./assets/index-CHu7HOFS.js"></script>
+</head>
+<body><div id="root"></div></body></html>
