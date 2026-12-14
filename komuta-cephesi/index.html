@@ -288,7 +288,6 @@ body.targeting #game canvas { cursor: crosshair; }
   #cmdgrid { grid-template-columns: repeat(4, 52px); grid-auto-rows: 52px; gap: 4px; min-height: 108px; }
   #cmdwrap { min-width: 0; padding: 6px; }
   .cbtn .cl { font-size: 8px; }
-  #powerbtn { width: 60px; height: 60px; bottom: 132px; right: 10px; }
   #title { padding: 8px 8px 8px; }
   #title .logo { margin-bottom: 2px; } #title .logo h1 { font-size: 28px; letter-spacing: 5px; } #title .logo .en { font-size: 10px; }
   .sect { margin: 4px 0 3px; font-size: 10px; }
@@ -310,8 +309,69 @@ body.targeting #game canvas { cursor: crosshair; }
   #startBtn { padding: 6px 32px; font-size: 16px; margin: 5px auto 3px; }
   #menuRow .mbtn { min-height: 28px; font-size: 11px; }
 }
+
+/* ===== v2.1 compact phone HUD (landscape iPhone 844x390, 667x375 and smaller) ===== */
+#cmdToggle { display: none; }
+@media (max-height: 520px), (max-width: 760px) {
+  #topbar { height: 34px; gap: 6px; padding: 0 8px 0 6px; padding-top: 0; top: env(safe-area-inset-top); border-radius: 0 0 10px 10px; }
+  #topbar .flagi { width: 26px; height: 17px; }
+  #money { font-size: 16px; min-width: 64px; }
+  .pw { width: 70px; gap: 1px; } .pw .lbl { font-size: 8px; letter-spacing: .5px; } .pw .bar { height: 6px; }
+  #gtime { font-size: 12px; min-width: 38px; }
+  .tbtn { min-width: 34px; height: 28px; padding: 0 6px; font-size: 12px; position: relative; }
+  .tbtn::after { content: ''; position: absolute; inset: -8px -5px; }      /* 44 px touch target around a thin bar */
+  .tbtn svg { width: 16px; height: 16px; }
+  #btnMusic { display: none; }
+  #btnAtm { font-size: 0; min-width: 34px; } #btnAtm::before { content: '◐'; font-size: 15px; }
+  #toasts { top: calc(40px + env(safe-area-inset-top)); } .toast { font-size: 11px; padding: 4px 10px; }
+  #radiobar { left: calc(6px + env(safe-area-inset-left)); bottom: calc(112px + env(safe-area-inset-bottom)); max-width: 46vw; font-size: 10px; padding: 3px 8px; }
+  #mmwrap { padding: 3px; border-radius: 0 9px 0 0; }
+  #minimap { width: 96px; height: 96px; }
+  #selwrap { height: auto; max-height: 64px; max-width: 210px; padding: 5px 7px; margin: 0 6px; border-radius: 9px 9px 0 0; }
+  body.nosel #selwrap { display: none; }
+  #selinfo .one { gap: 7px; } #selinfo .one > img { width: 40px; height: 40px; border-radius: 5px; }
+  #selinfo .nm { font-size: 12px; } #selinfo .own { font-size: 10px; margin: 0 0 3px; } #selinfo .ex { display: none; }
+  .hpb { width: 110px; height: 6px; } #selinfo .queue { margin-top: 3px; } .qi { width: 22px; height: 22px; }
+  .mi { width: 30px; height: 30px; } .mi b { font-size: 10px; } #selinfo .multi { gap: 3px; max-height: 54px; overflow: hidden; }
+  #cmdwrap { min-width: 0; padding: 4px 4px 4px 48px; border-radius: 9px 0 0 0; }
+  #cmdgrid { grid-template-columns: repeat(5, 44px); grid-auto-rows: 44px; gap: 3px; min-height: 0; max-height: 142px; overflow-y: auto; overscroll-behavior: contain; }
+  .cbtn .cl { font-size: 7px; } .cbtn .cc { font-size: 8px; } .cbtn .ci { font-size: 18px; }
+  #cmdToggle { display: flex; position: absolute; left: 2px; top: 2px; bottom: 2px; width: 44px; min-height: 44px; align-items: center; justify-content: center; border-radius: 7px; border: 1px solid #6e777c; background: linear-gradient(180deg, #4a5257, #262b2e); color: #eee; font-size: 18px; pointer-events: auto; }
+  body.cmdcollapsed #cmdgrid { display: none; }
+  body.cmdcollapsed #cmdwrap { padding: 4px 2px 4px 48px; height: 52px; }
+  body.cmdcollapsed #cmdToggle span { display: inline-block; transform: rotate(180deg); }
+  body.nosel #cmdwrap { display: none; }
+  #powerbtn, #superbtn { width: 48px; height: 48px; right: calc(6px + env(safe-area-inset-right)); top: calc(42px + env(safe-area-inset-top)); bottom: auto; }
+  #superbtn { top: calc(94px + env(safe-area-inset-top)); bottom: auto; }
+  #powerbtn .inner, #superbtn .inner { font-size: 15px; inset: 4px; } #powerbtn .inner span, #superbtn .inner span { font-size: 7px; }
+}
+@media (max-height: 400px) {
+  #minimap { width: 84px; height: 84px; }
+  #cmdgrid { max-height: 94px; }
+  .pw { width: 56px; }
+  #gtime { display: none; }
+}
+
+/* v2.1 phone menus: home fits one landscape screen, sub screens scroll */
+@media (max-height: 520px) {
+  #homeBlade { width: min(560px, 100%); padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(14px + env(safe-area-inset-left)); }
+  .hbadge { font-size: 8px; padding: 2px 7px; letter-spacing: 1.5px; }
+  #homeBlade h1 { font-size: 24px; letter-spacing: 3px; margin: 4px 0 0; }
+  #homeBlade .hs { font-size: 9px; letter-spacing: 3px; }
+  #homeBlade .htag { display: none; }
+  #homeNav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  #homeNav .nbtn.primary { grid-column: 1 / -1; }
+  .nbtn { padding: 7px 10px; min-height: 44px; justify-content: center; }
+  .nbtn .nt { font-size: 12px; letter-spacing: 1px; } .nbtn .nd { font-size: 9px; }
+  #homeFoot { margin-top: 6px; padding-top: 5px; font-size: 9px; }
+  .subwrap { padding: calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 10px calc(8px + env(safe-area-inset-left)); gap: 6px; }
+  .subbar { padding: 5px 8px; }
+  #title { -webkit-overflow-scrolling: touch; }
+  .backbtn { min-height: 44px; }
+}
+@media (max-height: 520px) { #startBtn { position: sticky; bottom: calc(6px + env(safe-area-inset-bottom)); z-index: 5; box-shadow: 0 6px 24px rgba(0,0,0,.8); } }
 </style>
-  <script type="module" crossorigin src="./assets/index-BIWrgZ_N.js"></script>
+  <script type="module" crossorigin src="./assets/index-CubZIfgd.js"></script>
 </head>
 <body>
 <div id="game"></div>
@@ -346,7 +406,7 @@ body.targeting #game canvas { cursor: crosshair; }
   <div id="screenHome" class="mscreen active">
     <div id="homeBlade">
       <div>
-        <div class="hbadge"><span>◆</span> SÜRÜM 2.0 · 2100 MUHAREBE MOTORU</div>
+        <div class="hbadge"><span>◆</span> SÜRÜM 2.1 · YAŞAYAN ŞEHİRLER</div>
         <h1>KOMUTA CEPHESİ</h1>
         <div class="hs">COMMAND FRONT // AAA RTS</div>
         <div class="htag">8 özgün ordu, 1.6 × 1.6 km dev muharebe tiyatroları, yükseltilebilir savunma ağları ve müttefikli taktiksel savaş simülasyonu.</div>
@@ -497,13 +557,16 @@ body.targeting #game canvas { cursor: crosshair; }
   <h3>3B Modeller</h3>
   Quaternius (quaternius.com) — Animated Tanks Pack (tank, hafif tank, topçu), Toon Shooter Game Kit (asker) — CC0<br>
   Mint.gg ücretsiz 3B modeller — araçlar (4x4, MRAP, pikap, kamyon, buldozer, SİHA), binalar (karargâh, kışla, hangar, santral, rafineri, sığınak, kontrol noktası), çevre (palmiye, akasya, kayalar, çadırlar, kasalar) — CC0 1.0
+  <h3>Yaşayan Şehirler (v2.1)</h3>
+  Kenney (kenney.nl) — City Kit Commercial 2.1, City Kit Suburban, City Kit Industrial, City Kit Roads (binalar, yollar, kaldırımlar, lambalar, trafik ışıkları, tabelalar, çöp konteynerleri, ağaçlar, konteynerler), Car Kit (sivil trafik araçları), Mini Characters (siviller) — CC0 1.0<br>
+  Mint.gg — "Ottoman Style Mosque" (cami), "Destroyed Building Ruins" (yıkılmış bina kabuğu), "Gravel Pile" (enkaz yığını) — CC0 1.0
   <h3>Görsel Efektler</h3>
   Kenney (kenney.nl) — Particle Pack, Smoke Particles — CC0<br>
   OpenGameArt: Soluna Software "Lots of game effects", elnineo "Sophisticated Explosion", ohyhei "Smoke sprite sheet", Sinestesia "2D Explosion Animations" — CC0
   <h3>Zemin Dokuları</h3>
   Poly Haven (polyhaven.com) — aerial_sand, dry_ground_01, aerial_grass_rock, aerial_rocks_02 — CC0
   <h3>Yazılım</h3>
-  three.js r160 (MIT) · meshoptimizer (MIT). Ses efektleri WebAudio ile gerçek zamanlı sentezlenir.
+  three.js r172 (MIT) · Vite (MIT) · meshoptimizer &amp; glTF-Transform (MIT). Ses efektleri WebAudio ile gerçek zamanlı sentezlenir.
   <button id="creditsClose" class="mbtn" style="margin-top:14px">Kapat</button></div></div>
 
 <div id="loading"><h1>KOMUTA CEPHESİ</h1><div class="sub">COMMAND FRONT</div><div id="loadBarW"><div id="loadBar"></div></div><div id="loadTxt">Yükleniyor…</div></div>
